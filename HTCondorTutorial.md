@@ -193,7 +193,29 @@ Then try to login with <code> ssh ricky2</code>.
 </div>
 
 ---
-
+### HTCondor jobs
+#### An OSG-style job
+---
+### HTCondor jobs
+#### An CITA Cluster job
+---
+### HTCondor DAGs
+#### What is a DAG?
+---
+### HTCondor DAGs
+#### How do I write an HTCondor DAG?
+---
+### HTCondor core utilities
+#### condor_q
+--- 
+### How do I write HTCondor jobs and dags?
+#### xev-condor
+---
+### How to cheat!
+#### htcrun
+---
+### How to cheat!
+#### How does it work?
 ---
 
 ## Thank You!
