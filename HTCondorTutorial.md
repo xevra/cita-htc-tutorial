@@ -24,7 +24,7 @@
   <li> HTCondor jobs </li>
   <li> HTCondor DAGs </li>
   <li> HTCondor core utilities </li>
-  <li> How do I write HTCondor jobs and dags? </li>
+  <li> How does Vera write HTCondor jobs and dags? </li>
   <li> How to cheat! </li>
 </ol>
 </div>
@@ -180,18 +180,24 @@ Then try to login with <code> ssh ricky2</code>.
 #### Okay, but why should I use HTCondor on the CITA cluster?
 <div>
   <ul>
-    <li> Most of the 187 new compute nodes are available through PBS </li>
-    <li> 16 of the compute nodes are available through HTCondor </li>
-    <li> PBS jobs cannot run on the HTCondor nodes and 
-    HTCondor jobs cannot run on the PBS nodes. </li>
-    <li> Nobody who already knows PBS will want to learn
-    HTCondor, so those nodes are usually idle.
-    Free compute! Yay!</li>
-    <li> One node is already about 10 times as powerful as your
-    brand new macbook. </li>
+    <li> If you are preparing for or transitioning from
+    OSG/LIGO compute nodes, it will be useful or familiar. </li>
+    <li> HTCondor has some bells and whistles which are really useful
+    for running long sequences of inter-dependent jobs
+    </li>
+    <li> Nobody who already knows slurm or PBS will ever want to learn
+    HTCondor given the choice,
+    so the 16 HTCondor nodes are usually idle, and hence available.
+    </li>
   </ul>
 </div>
 
+---
+### HTCondor core utilities
+#### condor_q
+--- 
+### HTCondor core utilities
+#### Watch out!
 ---
 ### HTCondor jobs
 #### An OSG-style job
@@ -204,11 +210,8 @@ Then try to login with <code> ssh ricky2</code>.
 ---
 ### HTCondor DAGs
 #### How do I write an HTCondor DAG?
----
-### HTCondor core utilities
-#### condor_q
 --- 
-### How do I write HTCondor jobs and dags?
+### How does Vera write HTCondor jobs and dags?
 #### xev-condor
 ---
 ### How to cheat!
