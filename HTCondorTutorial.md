@@ -178,6 +178,7 @@ Then try to login with <code> ssh ricky2</code>.
 ---
 ### Why HTCondor?
 #### Okay, but why should I use HTCondor on the CITA cluster?
+
 <div>
   <ul>
     <li> If you are preparing for or transitioning from
@@ -193,32 +194,179 @@ Then try to login with <code> ssh ricky2</code>.
 </div>
 
 ---
-### HTCondor core utilities
-#### condor_q
---- 
-### HTCondor core utilities
-#### Watch out!
----
 ### HTCondor jobs
 #### An OSG-style job
+
+<div>
+  <img src=./images/osg_job.png style="height 900"></a>
+</div>
+
 ---
 ### HTCondor jobs
 #### An CITA Cluster job
+
+<div>
+  <img src=./images/cita_job.png style="height 900"></a>
+</div>
+
 ---
-### HTCondor DAGs
-#### What is a DAG?
+### HTCondor jobs
+#### Submitting a job
+
+<div>
+  <code>condor_submit ./myscript.sub</code>
+</div>
+
+---
+<!-- .slide: data-auto-animate data-background-image="images/what_is_a_dag.png" data-background-size="contain" -->
+
 ---
 ### HTCondor DAGs
 #### How do I write an HTCondor DAG?
---- 
+<div>
+    <img src=./images/mydag.png style="height: 500px"></a>
+</div>
+
+---
+### HTCondor DAGs
+#### How do I submit an HTCondor DAG?
+<div>
+  <code>condor_submit_dag ./mydag.dag</code>
+</div>
+
+---
+### HTCondor core utilities
+#### condor_q
+
+<div>
+    <img src=./images/condor_q.png style="height: 400px"></a>
+</div>
+
+---
+### HTCondor core utilities
+#### condor_q --nobatch --dag
+
+<div>
+    <img src=./images/condor_q_dag_nobatch.png style="height: 400px"></a>
+</div>
+
+---
+### HTCondor core utilities
+#### Watch out!
+
+<div>
+  <ul>
+    <li> You might be tempted to run <code>watch condor_q</code>
+    to watch your jobs progress. </li>
+    <li> <code>condor_q</code> (with no arguments) gives you a snapshot by
+    querying every single job queued, idle, held, or running. </li>
+    <li> This means that the cost of <code> condor_q</code> involves
+    network requests on the order of the number of jobs condor is keeping track of.
+    </li>
+    <li> On the CITA cluster, this is probably fine, but on the OSG,
+    where dozens of universities and labs have compute nodes,
+    and tens of thousands of jobs are queued, idle, or running,
+    scattered around the Earth, this gets expensive. </li>
+  </ul>
+</div>
+
+---
+### HTCondor core utilities
+#### condor_watch_q
+
+<div>
+  <img src=./images/condor_watch_q.png style="height: 500px"></a>
+  Runs a daemon which is event based (rather than time based)
+</div>
+
+---
+### HTCondor core utilities
+#### watch condor_q --nobatch --dag [ID]
+
+<div>
+  <img src=./images/watch_condor_q_dag.png style="height: 600px"></a>
+  Only queries jobs which are part of that dag
+</div>
+
+---
+### HTCondor core utilities
+
+<div>
+  <ul>
+    <li> <code>condor_rm [ID]</code></li>
+    <li> <code>condor_rm --all</code></li>
+    <li> <code>condor_release [ID]</code></li>
+    <li> <code>condor_release --all</code></li>
+  </ul>
+</div>
+
+---
 ### How does Vera write HTCondor jobs and dags?
 #### xev-condor
+
+<div>
+<pre><code>
+git clone https://gitlab.com/xevra/xev-condor
+cd xev-condor
+git checkout cita
+pip install --editable .
+cd tests
+python3 test_cita.py
+cd test
+condor_submit_dag *.dag
+</code></pre>
+</div>
+
+---
+### How does Vera write HTCondor jobs and dags?
+<div>
+  <ul>
+    <li> See <code>tests/test_cita.py</code> for a worked example. </li>
+    <li> See <code>src/xcondor/job.py</code> for how my Job objects work. </li>
+    <li> See <code>src/xcondor/dag.py</code> for how my DAG objects work. </li>
+  </ul>
+</div>
+
+---
+### How to cheat!
+<div>
+<p>
+If you know slurm or PBS, you know how to use <code>srun</code> or <code>qsub</code> commands to run a job without taking the time to write anything like a <code>.sub</code> file.
+</p>
+<p> HTCondor does not have the same kind of thing. </p>
+<p> So I wrote one!</p>
+</div>
+
 ---
 ### How to cheat!
 #### htcrun
+<div>
+Put this in your <code>~/.bashrc</code>
+<pre><code>
+export HTCRUN_CPUS=1
+# Units: GB
+export HTCRUN_MEM=1
+</code></pre>
+Then run the following:
+<pre><code>
+source ~/.bashrc
+htcrun echo "Hello World"
+</code></pre>
+</div>
+
 ---
 ### How to cheat!
 #### How does it work?
+
+<div>
+  <ul>
+    <li> Create a .exe file passing parts of your environment to the job </li>
+    <li> Create a .sub file for everything after htcrun </li>
+    <li> Submit the job </li>
+    <li> See <code>bin/htcrun.py</code>! </li>
+  </ul>
+</div>
+
 ---
 
 ## Thank You!
