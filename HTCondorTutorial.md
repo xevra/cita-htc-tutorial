@@ -1,6 +1,6 @@
 
 <section id="title-slide">
-  <h3 class="title"> HTCondor on the CITA Clsuter </h3>
+  <h3 class="title"> HTCondor on the CITA Cluster </h3>
 
   <div class="column" style="height: 200px;">
   <div> Vera Delfavero (she/her) </div>
@@ -124,7 +124,7 @@ Then try to login with <code> ssh ricky2</code>.
 #### Getting set up
 <div>
   <ul>
-    <li> You want to create a symbollic link so that you don't
+    <li> You want to create a symbolic link so that you don't
     have to type out <code>/fs/lustre/scratch2/[username]</code>
     as frequently. </li>
     <li> <code>ln -s /fs/lustre/scratch2/[username] ~/scratch2</code></li>
